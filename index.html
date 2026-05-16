@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perpustakaan & Kitab</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Scripts (CDN) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // Set worker for pdf.js
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+</head>
+<body>
+
+    <!-- Main App Layout -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>Maktabah <span class="text-light">Pribadi</span></h1>
+                <button id="btn-open-upload" class="btn btn-primary">
+                    <i data-lucide="plus-circle"></i> Tambah Koleksi
+                </button>
+            </div>
+        </header>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="Main Shelf">
+                <i data-lucide="library"></i> Koleksi Utama
+            </button>
+            <button class="tab-btn" data-tab="Reading">
+                <i data-lucide="book-open"></i> Sedang Dibaca
+            </button>
+        </div>
+
+        <!-- Content Area -->
+        <main class="main-content">
+            <div id="book-grid" class="book-grid">
+                <!-- Books will be injected here -->
+            </div>
+            <div id="empty-state" class="empty-state hidden">
+                <i data-lucide="inbox"></i>
+                <p>Belum ada koleksi di rak ini.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Tambah Koleksi Baru</h2>
+                <button class="btn-close" id="btn-close-upload"><i data-lucide="x"></i></button>
+            </div>
+            <form id="upload-form">
+                <div class="form-group">
+                    <label for="book-title">Judul Buku / Kitab</label>
+                    <input type="text" id="book-title" required placeholder="Masukkan judul...">
+                </div>
+                <div class="form-group">
+                    <label for="book-author">Penulis</label>
+                    <input type="text" id="book-author" required placeholder="Nama Penulis/Mualif...">
+                </div>
+                <div class="form-group">
+                    <label for="book-category">Kategori</label>
+                    <select id="book-category">
+                        <option value="Umum">Buku Umum</option>
+                        <option value="Kitab">Kitab Islam</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="book-summary">Ringkasan</label>
+                    <textarea id="book-summary" rows="3" placeholder="Tuliskan ringkasan singkat..."></textarea>
+                </div>
+                <div class="form-group file-upload-wrapper">
+                    <label for="book-file" class="file-label">
+                        <i data-lucide="upload-cloud"></i>
+                        <span id="file-name-display">Pilih File PDF...</span>
+                    </label>
+                    <input type="file" id="book-file" accept="application/pdf" required class="hidden-file-input">
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-primary w-full" id="btn-submit-upload">Simpan ke Koleksi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- PDF Reader Modal Fullscreen -->
+    <div id="pdf-reader" class="reader-fullscreen hidden">
+        <div class="reader-header">
+            <div class="reader-title-area">
+                <button class="btn-icon" id="btn-close-reader" title="Kembali">
+                    <i data-lucide="arrow-left"></i>
+                </button>
+                <h2 id="reader-title">Judul Buku</h2>
+            </div>
+            <div class="reader-controls">
+                <button class="btn-icon" id="btn-prev-page" title="Halaman Sebelumnya">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <span class="page-info">
+                    <input type="number" id="page-input" min="1" value="1"> / <span id="page-count">--</span>
+                </span>
+                <button class="btn-icon" id="btn-next-page" title="Halaman Berikutnya">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+            <div class="reader-actions">
+               <button class="btn-icon" id="btn-zoom-out"><i data-lucide="zoom-out"></i></button>
+               <button class="btn-icon" id="btn-zoom-in"><i data-lucide="zoom-in"></i></button>
+            </div>
+        </div>
+        <div class="reader-body">
+            <canvas id="pdf-canvas"></canvas>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="db.js"></script>
+    <script src="app.js"></script>
+    <script>
+        // Initialize lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
